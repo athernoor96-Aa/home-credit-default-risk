@@ -1,0 +1,7 @@
+# Paths are relative to the repository root.
+data:
+  raw_dir: data/raw
+  application_file: application_train.csv
+outputs:
+  data_audit_dir: outputs/data_audit
+random_state: 42

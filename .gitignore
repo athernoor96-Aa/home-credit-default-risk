@@ -1,0 +1,11 @@
+# Data and generated artefacts
+data/raw/
+data/processed/
+outputs/
+models/
+mlruns/
+.env
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
