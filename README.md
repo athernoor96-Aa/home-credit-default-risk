@@ -1,6 +1,6 @@
-# Home Credit Default Risk — Thesis Project
+# Home Credit Default Risk - Thesis Project
 
-## Explainable AI in Machine Learning-Based Credit Risk Assessment
+## Explainable AI in Machine Learning-Based ON Credit Risk Assessment
 
 ## 1. Project Overview
 
