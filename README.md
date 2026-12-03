@@ -1,36 +1,31 @@
-# Home Credit Default Risk - Thesis Project
+# Home Credit Default Risk – Thesis Project
 
-## Explainable AI in Machine Learning-Based ON Credit Risk Assessment
+## Explainable AI in Machine Learning-Based Credit Risk Assessment
 
 ## 1. Project Overview
 
-This repository contains the thesis project based on the Home Credit Default Risk competition. The project investigates how machine-learning models can support credit-risk assessment by predicting which loan applicants may experience payment difficulties.
+This repository contains the thesis project based on the Home Credit Default Risk competition. It investigates how machine-learning models can support credit-risk assessment by predicting which loan applicants may experience payment difficulties.
 
-Using applicant information, including income, credit amount, age, education and family circumstances, the models estimate the likelihood of payment difficulties.
+Predictive performance alone is not sufficient for responsible credit-risk assessment. The project therefore also examines how the models reach their predictions (SHAP), whether their errors differ across applicant groups (fairness), whether their probabilities can be trusted (calibration), and what the predictions mean for a lending decision (business analysis).
 
-Predictive performance alone is not sufficient for responsible credit-risk assessment. Understanding how models produce their predictions and whether their errors differ across applicant groups is also important when considering transparency and fairness.
+## 2. Workflow
 
-## 2. Project Objectives and Scope
+The project is split into three notebooks, run in order. Reusable code is kept in `src/` and imported by the notebooks.
 
-The project follows four main stages:
-
-1. **Data audit:** Examine the dataset structure, distributions, missing values, unusual observations and overall data quality.
-2. **Data preparation:** Handle missing and unusual values, engineer relevant features and prepare the model inputs.
-3. **Model development:** Train and compare a Dummy Classifier, Logistic Regression, Random Forest and XGBoost using stratified cross-validation.
-4. **Evaluation and explainability:** Assess predictive performance, examine SHAP explanations, investigate differences in errors across applicant groups and evaluate probability calibration.
-
-The analysis also includes statistical comparisons of model performance.
+| Notebook | Purpose | Main outputs |
+|---|---|---|
+| `01_data_audit.ipynb` | Structure, distributions, missing values, special values and data quality of the raw data. The raw data is not modified. | `outputs/data_audit/` |
+| `02_data_preparation.ipynb` | Placeholder handling, feature engineering, selection of the 19 model inputs, stratified 80/10/10 split, preprocessing fitted on the training set only. | `data/processed/`, `models/preprocessor.joblib` |
+| `03_model_training_and_comparison.ipynb` | Tuning, 5-fold cross-validation and test evaluation of a Dummy Classifier, Logistic Regression, Random Forest and XGBoost; business decision analysis, fairness audit, calibration, statistical tests and SHAP explanations. | `models/`, `outputs/model_training/` |
 
 ## 3. Dataset
 
-The project uses `application_train.csv` from the Home Credit Default Risk competition.
+The project uses `application_train.csv` from the Home Credit Default Risk competition (307,511 applications, 122 columns).
 
-The original dataset is not included in this repository and must be downloaded separately from Kaggle.
-
-**Dataset source:** Home Credit Group (2018), *Home Credit Default Risk*.  
+**Source:** Home Credit Group (2018), *Home Credit Default Risk*.
 https://www.kaggle.com/competitions/home-credit-default-risk/data
 
-After downloading the dataset, place `application_train.csv` in `data/raw/`.
+The dataset is not included in this repository. Download it from Kaggle and place it in `data/raw/`.
 
 ## 4. Project Structure
 
@@ -38,64 +33,64 @@ After downloading the dataset, place `application_train.csv` in `data/raw/`.
 home-credit-default-risk/
 │
 ├── data/
-│   ├── raw/                 # Original, unmodified datasets
-│   ├── interim/             # Intermediate data during preparation
-│   └── processed/           # Prepared datasets and modelling outputs
+│   ├── raw/                 # Original, unmodified dataset (not in Git)
+│   └── processed/           # Prepared datasets from notebook 02
 │
 ├── notebooks/
 │   ├── 01_data_audit.ipynb
 │   ├── 02_data_preparation.ipynb
-│   ├── 03_model_training.ipynb
-│   └── 04_model_evaluation_and_explainability.ipynb
+│   └── 03_model_training_and_comparison.ipynb
 │
 ├── src/
 │   ├── __init__.py
-│   ├── data_audit.py        # Reusable data audit functions
-│   ├── data_prep.py         # Data preparation and feature engineering
-│   ├── models.py            # Model and training functions
-│   └── visualization.py     # Reusable visualisation functions
+│   ├── data_audit.py        # Loading, file hash and audit report
+│   ├── data_prep.py         # Placeholder handling and feature engineering
+│   ├── preprocessing.py     # Feature list, stratified split, preprocessing pipeline
+│   ├── models.py            # Model definitions and hyper-parameter tuning
+│   ├── evaluation.py        # CV, test metrics, business analysis, fairness, calibration, statistical tests
+│   ├── explainability.py    # SHAP explanations
+│   └── visualization.py     # Plots
 │
+├── models/                  # Fitted preprocessor and model pipelines
 ├── outputs/
-│   ├── data_audit/          # Data audit reports
-│   └── thesis/              # Figures, results and experiment outputs
+│   ├── data_audit/          # Audit reports and figures
+│   ├── data_preparation/    # Preparation figures
+│   └── model_training/      # Result tables, figures and run manifest
 │
-├── models/                  # Saved model pipelines
-├── tests/                   # Automated tests
-│
-├── config.yaml              # Central project configuration
-├── requirements.txt         # Python dependencies
-├── .gitignore               # Files excluded from version control
-└── README.md                # Project documentation
-
+├── config.yaml              # Paths, random seed and analysis settings
+├── requirements.txt         # Pinned Python dependencies
+├── .gitignore
+└── README.md
 ```
 
-*Note: The structure describes the planned project organisation. Additional modules and folders will be added as the refactoring progresses.*
+## 5. Setup and Running
 
-## 5. Reproducibility
+1. Create and activate a Python environment (Python 3.10), then install the dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. Download `application_train.csv` from Kaggle and place it in `data/raw/`.
+3. Check the paths and settings in `config.yaml`.
+4. Run the notebooks in order (01 → 02 → 03), each with **Restart & Run All**.
 
-The project uses reusable Python modules, centralised configuration and consistent preprocessing pipelines to support reproducibility.
+Each notebook checks that its inputs match the previous stage (for example, the data file hash and the split sizes) before continuing.
 
-The original dataset is retained separately from intermediate and processed data. Preprocessing transformations are fitted on training data only and refitted within cross-validation folds to reduce the risk of data leakage.
+## 6. Configuration
 
-Trained model pipelines, result tables, figures and experiment outputs are stored separately from the source code.
+All paths and settings are kept in `config.yaml`, so nothing is hard-coded in the notebooks:
 
-## 6. Technologies
+- `data`: location of the raw data file.
+- `random_state`: seed used for the split, the models and the bootstrap (42).
+- `analysis`: number of CV folds (5), bootstrap resamples (500), SHAP sample size (1,000), business assumptions (LGD 45%, margin 5%) and fairness thresholds (minimum group size 100, gap tolerance 5 points).
 
-The project uses Python and relevant data science and machine-learning libraries, including:
+## 7. Reproducibility
 
-- pandas and NumPy for data manipulation.
-- scikit-learn for preprocessing, model development and evaluation.
-- XGBoost for gradient-boosted decision trees.
-- SHAP for model explainability.
-- Matplotlib and Seaborn for data visualisation.
-- Jupyter Notebook for analysis and documentation.
+- The raw data is never modified; prepared data and outputs are stored separately.
+- The SHA-256 hash of the data file is recorded and checked in every notebook.
+- Preprocessing is fitted on the training data only and refitted inside every cross-validation fold.
+- The test set is used once, for the final evaluation; tuning and the operating point use the validation set.
+- Each run saves a manifest with the seed, data hash, selected hyper-parameters and package versions.
 
-## 7. Dataset Setup
+## 8. Technologies
 
-1. Download `application_train.csv` from the [Home Credit Default Risk Kaggle competition](https://www.kaggle.com/competitions/home-credit-default-risk/data).
-2. Place the file in the project's `data/raw/` directory.
-3. Check the dataset path in `config.yaml`.
-4. Install the project dependencies listed in `requirements.txt`.
-5. Run the notebooks in numerical order.
-
-The raw dataset is excluded from version control and must be obtained separately.
+Python 3.10 with pandas and NumPy (data handling), scikit-learn (preprocessing, models, evaluation), XGBoost (gradient-boosted trees), SHAP (explainability), SciPy (statistical tests), Matplotlib and Seaborn (visualisation), and Jupyter notebooks.
