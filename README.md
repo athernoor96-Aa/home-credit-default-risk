@@ -89,8 +89,12 @@ All paths and settings are kept in `config.yaml`, so nothing is hard-coded in th
 - The SHA-256 hash of the data file is recorded and checked in every notebook.
 - Preprocessing is fitted on the training data only and refitted inside every cross-validation fold.
 - The test set is used once, for the final evaluation; tuning and the operating point use the validation set.
-- Each run saves a manifest with the seed, data hash, selected hyper-parameters and package versions.
+- Each run saves a manifest with the seed, data hash, selected hyper-parameters, cost assumptions, operating points and package versions.
 
 ## 8. Technologies
 
-Python 3.10 with pandas and NumPy (data handling), scikit-learn (preprocessing, models, evaluation), XGBoost (gradient-boosted trees), SHAP (explainability), SciPy (statistical tests), Matplotlib and Seaborn (visualisation), and Jupyter notebooks.
+Python 3.10 with pandas and NumPy (data handling), scikit-learn 1.7.2 (preprocessing, models, evaluation), XGBoost 3.2.0 (gradient-boosted trees), SHAP 0.49.1 (explainability), SciPy (statistical tests), Matplotlib and Seaborn (visualisation), and Jupyter notebooks. These versions are pinned in requirements.txt; all SHAP explanations passed the additivity check under this combination.
+
+## 9. Limitations
+
+The results describe these models on this dataset only. Labels exist only for approved applicants, TARGET marks payment difficulty rather than a realised loss, the cost figures are illustrative assumptions, the data have no application dates, and no bias-mitigation method was applied. See Chapter 6 of the thesis for details.
